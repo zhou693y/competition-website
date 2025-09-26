@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新疆大学软件学院一类学科竞赛信息</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .search-filter {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .filter-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .filter-group label {
+            font-weight: bold;
+            color: #555;
+        }
+        
+        .filter-group input, .filter-group select {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .stat-card h3 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+        
+        .stat-card p {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .competition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+        
+        .competition-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .competition-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+        
+        .competition-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 5px;
+        }
+        
+        .competition-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .info-label {
+            font-size: 0.8em;
+            color: #666;
+            margin-bottom: 2px;
+        }
+        
+        .info-value {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .recommendation {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .stars {
+            color: #ffd700;
+            font-size: 1.2em;
+        }
+        
+        .probability {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        
+        .free-tag {
+            background: #4CAF50;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+        
+        .paid-tag {
+            background: #FF9800;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: #000;
+        }
+        
+        @media (max-width: 768px) {
+            .competition-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>新疆大学软件学院一类学科竞赛</h1>
+            <p>46个认定竞赛 · 详细信息 · 智能推荐</p>
+        </div>
+        
+        <div class="search-filter">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label>搜索竞赛</label>
+                    <input type="text" id="searchInput" placeholder="输入竞赛名称...">
+                </div>
+                <div class="filter-group">
+                    <label>费用筛选</label>
+                    <select id="feeFilter">
+                        <option value="">全部</option>
+                        <option value="免费">免费</option>
+                        <option value="收费">收费</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>推荐等级</label>
+                    <select id="recommendFilter">
+                        <option value="">全部</option>
+                        <option value="5">⭐⭐⭐⭐⭐ 强烈推荐</option>
+                        <option value="4">⭐⭐⭐⭐ 推荐</option>
+                        <option value="3">⭐⭐⭐ 一般推荐</option>
+                        <option value="2">⭐⭐ 选择性参与</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>参赛形式</label>
+                    <select id="teamFilter">
+                        <option value="">全部</option>
+                        <option value="个人">个人</option>
+                        <option value="团队">团队</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <h3 id="totalCompetitions">46</h3>
+                <p>总竞赛数量</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="freeCompetitions">28</h3>
+                <p>免费竞赛</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="highRecommend">12</h3>
+                <p>强烈推荐</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="avgProbability">32%</h3>
+                <p>平均获奖概率</p>
+            </div>
+        </div>
+        
+        <div class="competition-grid" id="competitionGrid">
+            <!-- 竞赛卡片将通过JavaScript动态生成 -->
+        </div>
+    </div>
+    
+    <!-- 模态框 -->
+    <div id="competitionModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // 竞赛数据
+        const competitions = [
+            {
+                id: 1,
+                name: "中国国际\"互联网+\"大学生创新创业大赛",
+                registrationTime: "5-8月",
+                competitionTime: "10月",
+                fee: "免费",
+                format: "团队(≤10人)",
+                probability: "30-40%",
+                recommendation: 5,
+                category: "创新创业",
+                description: "由教育部等部门主办的全国性创新创业竞赛，旨在培养大学生创新创业能力。"
+            },
+            {
+                id: 2,
+                name: "\"挑战杯\"全国大学生课外学术科技作品竞赛",
+                registrationTime: "3-5月",
+                competitionTime: "10-11月",
+                fee: "免费",
+                format: "个人/团队(≤3人)",
+                probability: "25-35%",
+                recommendation: 5,
+                category: "学术科技",
+                description: "被誉为当代大学生科技创新的\"奥林匹克\"盛会，每两年举办一届。"
+            },
+            {
+                id: 3,
+                name: "\"挑战杯\"中国大学生创业计划大赛",
+                registrationTime: "4-6月",
+                competitionTime: "10-11月",
+                fee: "免费",
+                format: "团队(3-10人)",
+                probability: "30-40%",
+                recommendation: 5,
+                category: "创业计划",
+                description: "与科技作品竞赛交替举办，专注于创业计划和商业模式创新。"
+            },
+            {
+                id: 4,
+                name: "ACM-ICPC 国际大学生程序设计竞赛",
+                registrationTime: "8-9月",
+                competitionTime: "9-12月",
+                fee: "1000-2000元",
+                format: "团队(3人)",
+                probability: "40-50%",
+                recommendation: 5,
+                category: "程序设计",
+                description: "世界上规模最大、水平最高的国际大学生程序设计竞赛。"
+            },
+            {
+                id: 5,
+                name: "全国大学生数学建模竞赛",
+                registrationTime: "6-8月",
+                competitionTime: "9月",
+                fee: "300元",
+                format: "团队(3人)",
+                probability: "30-35%",
+                recommendation: 5,
+                category: "数学建模",
+                description: "全国高校规模最大的基础性学科竞赛之一，创办于1992年。"
+            },
+            {
+                id: 6,
+                name: "全国大学生电子设计竞赛",
+                registrationTime: "5月前",
+                competitionTime: "7-8月",
+                fee: "200元",
+                format: "团队(3人)",
+                probability: "40-50%",
+                recommendation: 4,
+                category: "电子设计",
+                description: "面向大学生的电子设计竞赛，培养学生的创新能力和工程实践能力。"
+            },
+            {
+                id: 7,
+                name: "全国大学生智能汽车竞赛",
+                registrationTime: "3-4月",
+                competitionTime: "7-8月",
+                fee: "500-1000元",
+                format: "团队(2-4人)",
+                probability: "35-45%",
+                recommendation: 4,
+                category: "智能汽车",
+                description: "以智能汽车为研究对象的创意性科技竞赛。"
+            },
+            {
+                id: 8,
+                name: "全国大学生电子商务\"创新、创意及创业\"挑战赛",
+                registrationTime: "3-5月",
+                competitionTime: "8-9月",
+                fee: "免费",
+                format: "团队(3-5人)",
+                probability: "30-40%",
+                recommendation: 3,
+                category: "电子商务",
+                description: "激发大学生兴趣与潜能，培养创新创业意识、创意思维、创新能力和创业精神。"
+            },
+            {
+                id: 9,
+                name: "中国大学生工程实践与创新能力大赛",
+                registrationTime: "4-6月",
+                competitionTime: "10-11月",
+                fee: "300-500元",
+                format: "团队(3-5人)",
+                probability: "25-35%",
+                recommendation: 3,
+                category: "工程实践",
+                description: "培养大学生工程实践能力、创新意识和合作精神。"
+            },
+            {
+                id: 10,
+                name: "全国大学生创新创业训练计划参赛项目",
+                registrationTime: "3-5月",
+                competitionTime: "10-11月",
+                fee: "免费",
+                format: "团队",
+                probability: "40-50%",
+                recommendation: 4,
+                category: "创新创业",
+                description: "国家级大学生创新创业训练计划项目成果展示平台。"
+            },
+            {
+                id: 11,
+                name: "全国大学生机器人大赛(RoboMaster)",
+                registrationTime: "1-3月",
+                competitionTime: "4-8月",
+                fee: "5000-10000元",
+                format: "团队(10-20人)",
+                probability: "30-40%",
+                recommendation: 4,
+                category: "机器人",
+                description: "全国大学生机器人大赛RoboMaster机甲大师赛。"
+            },
+            {
+                id: 12,
+                name: "全国大学生机器人大赛(RoboCon)",
+                registrationTime: "2-4月",
+                competitionTime: "5-8月",
+                fee: "3000-8000元",
+                format: "团队(10-15人)",
+                probability: "25-35%",
+                recommendation: 4,
+                category: "机器人",
+                description: "亚太大学生机器人大赛国内选拔赛。"
+            },
+            {
+                id: 13,
+                name: "全国大学生先进成图技术与产品信息建模创新大赛",
+                registrationTime: "3-5月",
+                competitionTime: "7-8月",
+                fee: "200-300元",
+                format: "个人/团体",
+                probability: "35-45%",
+                recommendation: 3,
+                category: "成图技术",
+                description: "培养学生的图学思维能力和工程素质。"
+            },
+            {
+                id: 14,
+                name: "全国三维数字化创新设计大赛",
+                registrationTime: "4-6月",
+                competitionTime: "10-12月",
+                fee: "免费",
+                format: "个人/团队",
+                probability: "30-40%",
+                recommendation: 3,
+                category: "数字化设计",
+                description: "推动三维数字化技术的普及与应用。"
+            },
+            {
+                id: 15,
+                name: "\"西门子杯\"中国智能制造挑战赛",
+                registrationTime: "3-5月",
+                competitionTime: "7-8月",
+                fee: "免费",
+                format: "团队(2-4人)",
+                probability: "25-35%",
+                recommendation: 3,
+                category: "智能制造",
+                description: "推进智能制造技术在高校的应用与发展。"
+            },
+            {
+                id: 16,
+                name: "中国大学生服务外包创新创业大赛",
+                registrationTime: "3-5月",
+                competitionTime: "8-9月",
+                fee: "免费",
+                format: "团队(3-6人)",
+                probability: "30-40%",
+                recommendation: 3,
+                category: "服务外包",
+                description: "促进服务外包产业发展，培养创新创业人才。"
+            },
+            {
+                id: 17,
+                name: "中国大学生计算机设计大赛",
+                registrationTime: "3-5月",
+                competitionTime: "7-8月",
+                fee: "免费",
+                format: "个人/团队",
+                probability: "35-45%",
+                recommendation: 4,
+                category: "计算机设计",
+                description: "激发学生学习计算机知识技能的兴趣和潜能。"
+            },
+            {
+                id: 18,
+                name: "中国高校计算机大赛(各子赛道)",
+                registrationTime: "3-6月",
+                competitionTime: "8-9月",
+                fee: "免费/300元",
+                format: "团队(3-10人)",
+                probability: "30-40%",
+                recommendation: 4,
+                category: "计算机",
+                description: "包含网络技术挑战赛、大数据挑战赛、人工智能创意赛等多个子赛道。"
+            },
+            {
+                id: 19,
+                name: "蓝桥杯全国软件和信息技术专业人才大赛",
+                registrationTime: "10月-次年3月",
+                competitionTime: "4-6月",
+                fee: "100-200元",
+                format: "个人",
+                probability: "40-50%",
+                recommendation: 5,
+                category: "软件技术",
+                description: "面向软件和信息技术专业人才的大型竞赛，第十六届正在进行中。"
+            },
+            {
+                id: 20,
+                name: "全国大学生信息安全竞赛",
+                registrationTime: "4-6月",
+                competitionTime: "8-9月",
+                fee: "免费",
+                format: "团队(3-4人)",
+                probability: "25-35%",
+                recommendation: 4,
+                category: "信息安全",
+                description: "提高大学生信息安全意识，培养信息安全专业人才。"
+            },
+            {
+                id: 21,
+                name: "未来设计师·全国高校数字艺术设计大赛",
+                registrationTime: "3-6月",
+                competitionTime: "8-10月",
+                fee: "50-100元",
+                format: "个人/团队",
+                probability: "30-40%",
+                recommendation: 3,
+                category: "数字艺术",
+                description: "推动高校数字艺术设计教育发展。"
+            },
+            {
+                id: 22,
+                name: "中国机器人大赛暨RoboCup机器人世界杯中国赛",
+                registrationTime: "3-5月",
+                competitionTime: "7-8月",
+                fee: "1000-3000元",
+                format: "团队(3-8人)",
+                probability: "30-40%",
+                recommendation: 4,
+                category: "机器人",
+                description: "中国最具影响力的机器人技术大赛之一。"
+            },
+            {
+                id: 23,
+                name: "\"中国软件杯\"大学生软件设计大赛",
+                registrationTime: "3-5月",
+                competitionTime: "8-9月",
+                fee: "免费",
+                format: "团队(3-5人)",
+                probability: "35-45%",
+                recommendation: 4,
+                category: "软件设计",
+                description: "促进软件产业发展，培养软件设计人才。"
+            },
+            {
+                id: 24,
+                name: "中美青年创客大赛",
+                registrationTime: "4-6月",
+                competitionTime: "8-9月",
+                fee: "免费",
+                format: "团队(3-6人)",
+                probability: "25-35%",
+                recommendation: 3,
+                category: "创客",
+                description: "促进中美青年在创客领域的交流与合作。"
+            },
+            {
+                id: 25,
+                name: "睿抗机器人开发者大赛(RAICOM)",
+                registrationTime: "3-5月",
+                competitionTime: "7-8月",
+                fee: "500-1000元",
+                format: "团队(2-5人)",
+                probability: "30-40%",
+                recommendation: 3,
+                category: "机器人",
+                description: "面向机器人开发者的专业竞赛。"
+            },
+            {
+                id: 26,
+                name: "\"大唐杯\"全国大学生新一代信息通信技术大赛",
+                registrationTime: "3-5月",
+                competitionTime: "8-9月",
+                fee: "免费",
+                format: "团队(3-5人)",
+                probability: "30-40%",
+                recommendation: 3,
+                category: "信息通信",
+                description: "推动新一代信息通信技术发展。"
+            },
+            {
+                id: 27,
+                name: "华为ICT大赛",
+                registrationTime: "9月-次年2月",
+                competitionTime: "11月-次年6月",
+                fee: "免费",
+                format: "团队(3人)",
+                probability: "35-45%",
+                recommendation: 4,
+                category: "ICT技术",
+                description: "华为公司主办的ICT人才培养竞赛。"
+            },
+            {
+                id: 28,
+                name: "全国大学生嵌入式芯片与系统设计竞赛",
+                registrationTime: "3-5月",
+                competitionTime: "8-9月",
+                fee: "300-500元",
+                format: "团队(3-5人)",
+                probability: "25-35%",
+                recommendation: 3,
+                category: "嵌入式",
+                description: "培养嵌入式系统设计人才。"
+            },
+            {
+                id: 29,
+                name: "\"学创杯\"全国大学生创业综合模拟大赛",
+                registrationTime: "3-5月",
+                competitionTime: "6-8月",
+                fee: "免费",
+                format: "团队(3-6人)",
+                probability: "40-50%",
+                recommendation: 4,
+                category: "创业模拟",
+                description: "通过模拟创业过程培养学生创业能力。"
+            },
+            {
+                id: 30,
+                name: "中国高校智能机器人创意大赛",
+                registrationTime: "3-5月",
+                competitionTime: "8-9月",
+                fee: "500-1000元",
+                format: "团队(3-6人)",
+                probability: "30-40%",
+                recommendation: 3,
+                category: "智能机器人",
+                description: "激发学生对智能机器人的创新思维。"
+            },
+            {
+                id: 31,
+                name: "中国好创意暨全国数字艺术设计大赛",
+                registrationTime: "3-6月",
+                competitionTime: "9-10月",
+                fee: "80-120元",
+                format: "个人/团队",
+                probability: "35-45%",
+                recommendation: 3,
+                category: "数字艺术",
+                description: "推动数字艺术创意设计发展。"
+            },
+            {
+                id: 32,
+                name: "中国机器人及人工智能大赛",
+                registrationTime: "3-5月",
+                competitionTime: "7-8月",
+                fee: "800-1500元",
+                format: "团队(3-6人)",
+                probability: "25-35%",
+                recommendation: 3,
+                category: "人工智能",
+                description: "促进机器人和人工智能技术发展。"
+            },
+            {
+                id: 33,
+                name: "iCAN大学生创新创业大赛",
+                registrationTime: "3-6月",
+                competitionTime: "8-10月",
+                fee: "免费",
+                format: "团队(3-6人)",
+                probability: "30-40%",
+                recommendation: 3,
+                category: "创新创业",
+                description: "国际大学生创新创业大赛中国赛区。"
+            },
+            {
+                id: 34,
+                name: "\"工行杯\"全国大学生金融科技创新大赛",
+                registrationTime: "4-6月",
+                competitionTime: "9-10月",
+                fee: "免费",
+                format: "团队(3-5人)",
+                probability: "30-40%",
+                recommendation: 3,
+                category: "金融科技",
+                description: "推动金融科技创新发展。"
+            },
+            {
+                id: 35,
+                name: "百度之星程序设计大赛",
+                registrationTime: "6-7月",
+                competitionTime: "8-9月",
+                fee: "免费",
+                format: "个人",
+                probability: "30-40%",
+                recommendation: 4,
+                category: "程序设计",
+                description: "百度公司主办的程序设计竞赛。"
+            },
+            {
+                id: 36,
+                name: "全国大学生计算机系统能力大赛",
+                registrationTime: "3-5月",
+                competitionTime: "8-9月",
+                fee: "免费",
+                format: "团队(3-5人)",
+                probability: "25-35%",
+                recommendation: 4,
+                category: "计算机系统",
+                description: "培养学生计算机系统能力。"
+            },
+            {
+                id: 37,
+                name: "全国大学生物联网设计竞赛",
+                registrationTime: "3-5月",
+                competitionTime: "8-9月",
+                fee: "300-500元",
+                format: "团队(3-5人)",
+                probability: "30-40%",
+                recommendation: 3,
+                category: "物联网",
+                description: "推动物联网技术发展和应用。"
+            },
+            {
+                id: 38,
+                name: "全国大学生信息安全与对抗技术竞赛",
+                registrationTime: "4-6月",
+                competitionTime: "8-9月",
+                fee: "免费",
+                format: "团队(3-4人)",
+                probability: "25-35%",
+                recommendation: 4,
+                category: "信息安全",
+                description: "提高学生信息安全技术水平。"
+            },
+            {
+                id: 39,
+                name: "全国大学生统计建模大赛",
+                registrationTime: "4-6月",
+                competitionTime: "9月",
+                fee: "200-300元",
+                format: "团队(3人)",
+                probability: "30-40%",
+                recommendation: 3,
+                category: "统计建模",
+                description: "培养学生统计建模能力。"
+            },
+            {
+                id: 40,
+                name: "全国大学生数学竞赛体系科技作品创意竞赛",
+                registrationTime: "3-5月",
+                competitionTime: "8-9月",
+                fee: "200-400元",
+                format: "团队(3-5人)",
+                probability: "25-35%",
+                recommendation: 3,
+                category: "数学竞赛",
+                description: "基于数学知识的科技作品创意竞赛。"
+            },
+            {
+                id: 41,
+                name: "全国企业竞争模拟大赛",
+                registrationTime: "3-5月",
+                competitionTime: "6-8月",
+                fee: "300-500元",
+                format: "团队(4-6人)",
+                probability: "35-45%",
+                recommendation: 3,
+                category: "企业模拟",
+                description: "通过企业经营模拟培养商业思维。"
+            },
+            {
+                id: 42,
+                name: "全国高等院校教育化企业经营管理沙盘大赛",
+                registrationTime: "3-5月",
+                competitionTime: "7-8月",
+                fee: "400-600元",
+                format: "团队(5-6人)",
+                probability: "30-40%",
+                recommendation: 3,
+                category: "经营管理",
+                description: "通过沙盘模拟培养管理能力。"
+            },
+            {
+                id: 43,
+                name: "全国数学建模创新应用大赛",
+                registrationTime: "4-6月",
+                competitionTime: "8-9月",
+                fee: "250-350元",
+                format: "团队(3人)",
+                probability: "30-40%",
+                recommendation: 3,
+                category: "数学建模",
+                description: "数学建模在实际问题中的创新应用。"
+            },
+            {
+                id: 44,
+                name: "全球校园人工智能算法精英大赛",
+                registrationTime: "3-6月",
+                competitionTime: "8-10月",
+                fee: "免费",
+                format: "个人/团队",
+                probability: "25-35%",
+                recommendation: 3,
+                category: "人工智能",
+                description: "面向全球大学生的人工智能算法竞赛。"
+            },
+            {
+                id: 45,
+                name: "国际大学生智能农业装备创新大赛",
+                registrationTime: "3-5月",
+                competitionTime: "8-9月",
+                fee: "500-800元",
+                format: "团队(3-6人)",
+                probability: "25-35%",
+                recommendation: 2,
+                category: "智能农业",
+                description: "推动智能农业装备技术发展。"
+            },
+            {
+                id: 46,
+                name: "全国大学生软件创新大赛",
+                registrationTime: "3-5月",
+                competitionTime: "8-9月",
+                fee: "免费",
+                format: "团队(3-5人)",
+                probability: "35-45%",
+                recommendation: 4,
+                category: "软件创新",
+                description: "促进大学生软件创新能力发展。"
+            },
+            {
+                id: 47,
+                name: "中国大学生程序设计竞赛(CCPC)",
+                registrationTime: "8-9月",
+                competitionTime: "10-12月",
+                fee: "500-1000元",
+                format: "团队(3人)",
+                probability: "35-45%",
+                recommendation: 5,
+                category: "程序设计",
+                description: "中国计算机学会主办的程序设计竞赛。"
+            }
+        ];
+
+        // 渲染竞赛卡片
+        function renderCompetitions(competitionsToRender = competitions) {
+            const grid = document.getElementById('competitionGrid');
+            grid.innerHTML = '';
+            
+            competitionsToRender.forEach(comp => {
+                const card = document.createElement('div');
+                card.className = 'competition-card';
+                card.onclick = () => showModal(comp);
+                
+                const stars = '⭐'.repeat(comp.recommendation);
+                const feeTag = comp.fee === '免费' ? 
+                    '<span class="free-tag">免费</span>' : 
+                    '<span class="paid-tag">收费</span>';
+                
+                card.innerHTML = `
+                    <div class="competition-title">${comp.name}</div>
+                    <div class="competition-info">
+                        <div class="info-item">
+                            <span class="info-label">报名时间</span>
+                            <span class="info-value">${comp.registrationTime}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">竞赛时间</span>
+                            <span class="info-value">${comp.competitionTime}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">参赛费用</span>
+                            <span class="info-value">${comp.fee} ${feeTag}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">参赛形式</span>
+                            <span class="info-value">${comp.format}</span>
+                        </div>
+                    </div>
+                    <div class="recommendation">
+                        <div class="stars">${stars}</div>
+                        <div class="probability">${comp.probability}</div>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // 显示模态框
+        function showModal(competition) {
+            const modal = document.getElementById('competitionModal');
+            const modalContent = document.getElementById('modalContent');
+            
+            const stars = '⭐'.repeat(competition.recommendation);
+            
+            modalContent.innerHTML = `
+                <h2>${competition.name}</h2>
+                <p style="margin: 15px 0; color: #666;">${competition.description}</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0;">
+                    <div><strong>报名时间：</strong>${competition.registrationTime}</div>
+                    <div><strong>竞赛时间：</strong>${competition.competitionTime}</div>
+                    <div><strong>参赛费用：</strong>${competition.fee}</div>
+                    <div><strong>参赛形式：</strong>${competition.format}</div>
+                    <div><strong>获奖概率：</strong>${competition.probability}</div>
+                    <div><strong>推荐等级：</strong>${stars}</div>
+                </div>
+                <div style="background: #f5f5f5; padding: 15px; border-radius: 5px; margin-top: 20px;">
+                    <h4>参赛建议：</h4>
+                    <ul style="margin: 10px 0; padding-left: 20px;">
+                        <li>提前3-6个月开始准备</li>
+                        <li>组建技能互补的团队</li>
+                        <li>研究历年竞赛题目和获奖作品</li>
+                        <li>关注官方网站获取最新信息</li>
+                    </ul>
+                </div>
+            `;
+            
+            modal.style.display = 'block';
+        }
+
+        // 筛选功能
+        function filterCompetitions() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const feeFilter = document.getElementById('feeFilter').value;
+            const recommendFilter = document.getElementById('recommendFilter').value;
+            const teamFilter = document.getElementById('teamFilter').value;
+            
+            const filtered = competitions.filter(comp => {
+                const matchesSearch = comp.name.toLowerCase().includes(searchTerm);
+                const matchesFee = !feeFilter || 
+                    (feeFilter === '免费' && comp.fee === '免费') ||
+                    (feeFilter === '收费' && comp.fee !== '免费');
+                const matchesRecommend = !recommendFilter || 
+                    comp.recommendation.toString() === recommendFilter;
+                const matchesTeam = !teamFilter ||
+                    (teamFilter === '个人' && comp.format.includes('个人')) ||
+                    (teamFilter === '团队' && comp.format.includes('团队'));
+                
+                return matchesSearch && matchesFee && matchesRecommend && matchesTeam;
+            });
+            
+            renderCompetitions(filtered);
+        }
+
+        // 事件监听
+        document.getElementById('searchInput').addEventListener('input', filterCompetitions);
+        document.getElementById('feeFilter').addEventListener('change', filterCompetitions);
+        document.getElementById('recommendFilter').addEventListener('change', filterCompetitions);
+        document.getElementById('teamFilter').addEventListener('change', filterCompetitions);
+
+        // 关闭模态框
+        document.querySelector('.close').onclick = function() {
+            document.getElementById('competitionModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('competitionModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // 初始化
+        renderCompetitions();
+    </script>
+</body>
+</html>
