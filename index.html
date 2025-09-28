@@ -248,7 +248,7 @@
     <div class="container">
         <div class="header">
             <h1>新疆大学软件学院一类学科竞赛</h1>
-            <p>46个认定竞赛 · 详细信息 · 智能推荐</p>
+            <p>47个认定竞赛 · 详细信息 · 智能推荐</p>
         </div>
         
         <div class="search-filter">
@@ -283,20 +283,56 @@
                         <option value="团队">团队</option>
                     </select>
                 </div>
+                <div class="filter-group">
+                    <label>报名时间</label>
+                    <select id="registrationTimeFilter">
+                        <option value="">全部</option>
+                        <option value="1月">1月</option>
+                        <option value="2月">2月</option>
+                        <option value="3月">3月</option>
+                        <option value="4月">4月</option>
+                        <option value="5月">5月</option>
+                        <option value="6月">6月</option>
+                        <option value="7月">7月</option>
+                        <option value="8月">8月</option>
+                        <option value="9月">9月</option>
+                        <option value="10月">10月</option>
+                        <option value="11月">11月</option>
+                        <option value="12月">12月</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>参赛时间</label>
+                    <select id="competitionTimeFilter">
+                        <option value="">全部</option>
+                        <option value="1月">1月</option>
+                        <option value="2月">2月</option>
+                        <option value="3月">3月</option>
+                        <option value="4月">4月</option>
+                        <option value="5月">5月</option>
+                        <option value="6月">6月</option>
+                        <option value="7月">7月</option>
+                        <option value="8月">8月</option>
+                        <option value="9月">9月</option>
+                        <option value="10月">10月</option>
+                        <option value="11月">11月</option>
+                        <option value="12月">12月</option>
+                    </select>
+                </div>
             </div>
         </div>
         
         <div class="stats">
             <div class="stat-card">
-                <h3 id="totalCompetitions">46</h3>
+                <h3 id="totalCompetitions">47</h3>
                 <p>总竞赛数量</p>
             </div>
             <div class="stat-card">
-                <h3 id="freeCompetitions">28</h3>
+                <h3 id="freeCompetitions">29</h3>
                 <p>免费竞赛</p>
             </div>
             <div class="stat-card">
-                <h3 id="highRecommend">12</h3>
+                <h3 id="highRecommend">13</h3>
                 <p>强烈推荐</p>
             </div>
             <div class="stat-card">
@@ -331,7 +367,8 @@
                 probability: "30-40%",
                 recommendation: 5,
                 category: "创新创业",
-                description: "由教育部等部门主办的全国性创新创业竞赛，旨在培养大学生创新创业能力。"
+                description: "由教育部等部门举办的全国性创新创业竞赛，旨在培养大学生创新创业能力。",
+                officialWebsite: "https://cy.ncss.cn/"
             },
             {
                 id: 2,
@@ -343,7 +380,8 @@
                 probability: "25-35%",
                 recommendation: 5,
                 category: "学术科技",
-                description: "被誉为当代大学生科技创新的\"奥林匹克\"盛会，每两年举办一届。"
+                description: "被认为是当代大学生科技创新的\"奥林匹克\"盛会，每两年举办一届。",
+                officialWebsite: "http://www.tiaozhanbei.net/"
             },
             {
                 id: 3,
@@ -355,11 +393,12 @@
                 probability: "30-40%",
                 recommendation: 5,
                 category: "创业计划",
-                description: "与科技作品竞赛交替举办，专注于创业计划和商业模式创新。"
+                description: "全国大学生创业计划竞赛，培养大学生创新创业精神和实践能力。",
+                officialWebsite: "http://www.tiaozhanbei.net/"
             },
             {
                 id: 4,
-                name: "ACM-ICPC 国际大学生程序设计竞赛",
+                name: "ACM-ICPC国际大学生程序设计竞赛",
                 registrationTime: "8-9月",
                 competitionTime: "9-12月",
                 fee: "1000-2000元",
@@ -367,7 +406,8 @@
                 probability: "40-50%",
                 recommendation: 5,
                 category: "程序设计",
-                description: "世界上规模最大、水平最高的国际大学生程序设计竞赛。"
+                description: "世界上规模最大、水平最高的国际大学生程序设计竞赛。",
+                officialWebsite: "https://icpc.global/"
             },
             {
                 id: 5,
@@ -379,7 +419,8 @@
                 probability: "30-35%",
                 recommendation: 5,
                 category: "数学建模",
-                description: "全国高校规模最大的基础性学科竞赛之一，创办于1992年。"
+                description: "全国高校规模最大的基础性学科竞赛之一，创办于1992年。",
+                officialWebsite: "http://www.mcm.edu.cn/"
             },
             {
                 id: 6,
@@ -391,7 +432,8 @@
                 probability: "40-50%",
                 recommendation: 4,
                 category: "电子设计",
-                description: "面向大学生的电子设计竞赛，培养学生的创新能力和工程实践能力。"
+                description: "面向大学生的电子设计竞赛，培养学生的创新能力和工程实践能力。",
+                officialWebsite: "http://www.nuedc.com.cn/"
             },
             {
                 id: 7,
@@ -403,7 +445,8 @@
                 probability: "35-45%",
                 recommendation: 4,
                 category: "智能汽车",
-                description: "以智能汽车为研究对象的创意性科技竞赛。"
+                description: "以智能汽车为研究对象的创意性科技竞赛。",
+                officialWebsite: "http://www.smartcar.zone/"
             },
             {
                 id: 8,
@@ -415,7 +458,8 @@
                 probability: "30-40%",
                 recommendation: 3,
                 category: "电子商务",
-                description: "激发大学生兴趣与潜能，培养创新创业意识、创意思维、创新能力和创业精神。"
+                description: "激发大学生兴趣与潜能，培养创新创业意识、创意思维、创新能力和创业精神。",
+                officialWebsite: "http://www.3chuang.net/"
             },
             {
                 id: 9,
@@ -427,7 +471,8 @@
                 probability: "25-35%",
                 recommendation: 3,
                 category: "工程实践",
-                description: "培养大学生工程实践能力、创新意识和合作精神。"
+                description: "培养大学生工程实践能力、创新意识和合作精神。",
+                officialWebsite: "http://www.gcxl.edu.cn/"
             },
             {
                 id: 10,
@@ -439,7 +484,8 @@
                 probability: "40-50%",
                 recommendation: 4,
                 category: "创新创业",
-                description: "国家级大学生创新创业训练计划项目成果展示平台。"
+                description: "国家级大学生创新创业训练计划项目成果展示平台。",
+                officialWebsite: "http://www.gjcxcy.cn/"
             },
             {
                 id: 11,
@@ -451,7 +497,8 @@
                 probability: "30-40%",
                 recommendation: 4,
                 category: "机器人",
-                description: "全国大学生机器人大赛RoboMaster机甲大师赛。"
+                description: "全国大学生机器人大赛RoboMaster机甲大师赛。",
+                officialWebsite: "https://www.robomaster.com/"
             },
             {
                 id: 12,
@@ -463,7 +510,8 @@
                 probability: "25-35%",
                 recommendation: 4,
                 category: "机器人",
-                description: "亚太大学生机器人大赛国内选拔赛。"
+                description: "亚太大学生机器人大赛国内选拔赛。",
+                officialWebsite: "http://www.cnrobocon.net/"
             },
             {
                 id: 13,
@@ -475,7 +523,8 @@
                 probability: "35-45%",
                 recommendation: 3,
                 category: "成图技术",
-                description: "培养学生的图学思维能力和工程素质。"
+                description: "培养学生的图学思维能力和工程素质。",
+                officialWebsite: "http://www.3d-contest.cn/"
             },
             {
                 id: 14,
@@ -487,7 +536,8 @@
                 probability: "30-40%",
                 recommendation: 3,
                 category: "数字化设计",
-                description: "推动三维数字化技术的普及与应用。"
+                description: "推动三维数字化技术的普及与应用。",
+                officialWebsite: "http://www.3dcontest.cn/"
             },
             {
                 id: 15,
@@ -499,7 +549,8 @@
                 probability: "25-35%",
                 recommendation: 3,
                 category: "智能制造",
-                description: "推进智能制造技术在高校的应用与发展。"
+                description: "推进智能制造技术在高校的应用与发展。",
+                officialWebsite: "http://www.siemenscup.org.cn/"
             },
             {
                 id: 16,
@@ -511,7 +562,8 @@
                 probability: "30-40%",
                 recommendation: 3,
                 category: "服务外包",
-                description: "促进服务外包产业发展，培养创新创业人才。"
+                description: "促进服务外包产业发展，培养创新创业人才。",
+                officialWebsite: "http://www.fwwb.org.cn/"
             },
             {
                 id: 17,
@@ -523,7 +575,8 @@
                 probability: "35-45%",
                 recommendation: 4,
                 category: "计算机设计",
-                description: "激发学生学习计算机知识技能的兴趣和潜能。"
+                description: "激发学生学习计算机知识技能的兴趣和潜能。",
+                officialWebsite: "http://jsjds.blcu.edu.cn/"
             },
             {
                 id: 18,
@@ -535,7 +588,8 @@
                 probability: "30-40%",
                 recommendation: 4,
                 category: "计算机",
-                description: "包含网络技术挑战赛、大数据挑战赛、人工智能创意赛等多个子赛道。"
+                description: "包含网络技术挑战赛、大数据挑战赛、人工智能创意赛等多个子赛道。",
+                officialWebsite: "http://www.c4best.cn/"
             },
             {
                 id: 19,
@@ -547,7 +601,8 @@
                 probability: "40-50%",
                 recommendation: 5,
                 category: "软件技术",
-                description: "面向软件和信息技术专业人才的大型竞赛，第十六届正在进行中。"
+                description: "面向软件和信息技术专业人才的大型竞赛，第十六届正在进行中。",
+                officialWebsite: "http://www.lanqiao.cn/"
             },
             {
                 id: 20,
@@ -559,7 +614,8 @@
                 probability: "25-35%",
                 recommendation: 4,
                 category: "信息安全",
-                description: "提高大学生信息安全意识，培养信息安全专业人才。"
+                description: "提高大学生信息安全意识，培养信息安全专业人才。",
+                officialWebsite: "http://www.ciscn.cn/"
             },
             {
                 id: 21,
@@ -571,7 +627,8 @@
                 probability: "30-40%",
                 recommendation: 3,
                 category: "数字艺术",
-                description: "推动高校数字艺术设计教育发展。"
+                description: "推动高校数字艺术设计教育发展。",
+                officialWebsite: "http://www.ncda.org.cn/"
             },
             {
                 id: 22,
@@ -583,7 +640,8 @@
                 probability: "30-40%",
                 recommendation: 4,
                 category: "机器人",
-                description: "中国最具影响力的机器人技术大赛之一。"
+                description: "中国最具影响力机器人技术大赛之一。",
+                officialWebsite: "http://www.robocup.org.cn/"
             },
             {
                 id: 23,
@@ -595,7 +653,8 @@
                 probability: "35-45%",
                 recommendation: 4,
                 category: "软件设计",
-                description: "促进软件产业发展，培养软件设计人才。"
+                description: "促进软件产业发展，培养软件设计人才。",
+                officialWebsite: "http://www.cnsoftbei.com/"
             },
             {
                 id: 24,
@@ -607,7 +666,8 @@
                 probability: "25-35%",
                 recommendation: 3,
                 category: "创客",
-                description: "促进中美青年在创客领域的交流与合作。"
+                description: "促进中美青年在创客领域的交流与合作。",
+                officialWebsite: "http://www.chinaus-maker.org/"
             },
             {
                 id: 25,
@@ -619,7 +679,8 @@
                 probability: "30-40%",
                 recommendation: 3,
                 category: "机器人",
-                description: "面向机器人开发者的专业竞赛。"
+                description: "面向机器人开发者的专业竞赛。",
+                officialWebsite: "http://www.raicom.com.cn/"
             },
             {
                 id: 26,
@@ -631,7 +692,8 @@
                 probability: "30-40%",
                 recommendation: 3,
                 category: "信息通信",
-                description: "推动新一代信息通信技术发展。"
+                description: "推动新一代信息通信技术发展。",
+                officialWebsite: "http://www.datangcup.com/"
             },
             {
                 id: 27,
@@ -643,7 +705,8 @@
                 probability: "35-45%",
                 recommendation: 4,
                 category: "ICT技术",
-                description: "华为公司主办的ICT人才培养竞赛。"
+                description: "华为公司举办的ICT人才培养竞赛。",
+                officialWebsite: "https://competition.huawei.com/"
             },
             {
                 id: 28,
@@ -655,7 +718,8 @@
                 probability: "25-35%",
                 recommendation: 3,
                 category: "嵌入式",
-                description: "培养嵌入式系统设计人才。"
+                description: "培养嵌入式系统设计人才。",
+                officialWebsite: "http://www.socchina.net/"
             },
             {
                 id: 29,
@@ -667,7 +731,8 @@
                 probability: "40-50%",
                 recommendation: 4,
                 category: "创业模拟",
-                description: "通过模拟创业过程培养学生创业能力。"
+                description: "通过模拟创业过程培养学生创业能力。",
+                officialWebsite: "http://www.xuechuangbei.com/"
             },
             {
                 id: 30,
@@ -679,7 +744,8 @@
                 probability: "30-40%",
                 recommendation: 3,
                 category: "智能机器人",
-                description: "激发学生对智能机器人的创新思维。"
+                description: "激发学生对智能机器人的创新思维。",
+                officialWebsite: "http://www.robotcontest.cn/"
             },
             {
                 id: 31,
@@ -691,7 +757,8 @@
                 probability: "35-45%",
                 recommendation: 3,
                 category: "数字艺术",
-                description: "推动数字艺术创意设计发展。"
+                description: "推动数字艺术创意设计发展。",
+                officialWebsite: "http://www.chinahaochuangyi.com/"
             },
             {
                 id: 32,
@@ -703,7 +770,8 @@
                 probability: "25-35%",
                 recommendation: 3,
                 category: "人工智能",
-                description: "促进机器人和人工智能技术发展。"
+                description: "促进机器人和人工智能技术发展。",
+                officialWebsite: "http://www.craic.org.cn/"
             },
             {
                 id: 33,
@@ -715,7 +783,8 @@
                 probability: "30-40%",
                 recommendation: 3,
                 category: "创新创业",
-                description: "国际大学生创新创业大赛中国赛区。"
+                description: "国际大学生创新创业大赛中国赛区。",
+                officialWebsite: "http://www.ican-contest.org/"
             },
             {
                 id: 34,
@@ -727,7 +796,8 @@
                 probability: "30-40%",
                 recommendation: 3,
                 category: "金融科技",
-                description: "推动金融科技创新发展。"
+                description: "推动金融科技创新发展。",
+                officialWebsite: "http://www.icbc-fintech.com/"
             },
             {
                 id: 35,
@@ -739,7 +809,8 @@
                 probability: "30-40%",
                 recommendation: 4,
                 category: "程序设计",
-                description: "百度公司主办的程序设计竞赛。"
+                description: "百度公司主办的程序设计竞赛。",
+                officialWebsite: "http://astar.baidu.com/"
             },
             {
                 id: 36,
@@ -751,7 +822,8 @@
                 probability: "25-35%",
                 recommendation: 4,
                 category: "计算机系统",
-                description: "培养学生计算机系统能力。"
+                description: "培养学生计算机系统能力。",
+                officialWebsite: "http://www.csystem.org.cn/"
             },
             {
                 id: 37,
@@ -763,7 +835,8 @@
                 probability: "30-40%",
                 recommendation: 3,
                 category: "物联网",
-                description: "推动物联网技术发展和应用。"
+                description: "推动物联网技术发展和应用。",
+                officialWebsite: "http://www.iot-contest.cn/"
             },
             {
                 id: 38,
@@ -775,7 +848,8 @@
                 probability: "25-35%",
                 recommendation: 4,
                 category: "信息安全",
-                description: "提高学生信息安全技术水平。"
+                description: "提高学生信息安全技术水平。",
+                officialWebsite: "http://www.infosec-contest.org.cn/"
             },
             {
                 id: 39,
@@ -787,7 +861,8 @@
                 probability: "30-40%",
                 recommendation: 3,
                 category: "统计建模",
-                description: "培养学生统计建模能力。"
+                description: "培养学生统计建模能力。",
+                officialWebsite: "http://www.tjjm.com.cn/"
             },
             {
                 id: 40,
@@ -799,7 +874,8 @@
                 probability: "25-35%",
                 recommendation: 3,
                 category: "数学竞赛",
-                description: "基于数学知识的科技作品创意竞赛。"
+                description: "基于数学知识的科技作品创意竞赛。",
+                officialWebsite: "http://www.mathcontest.cn/"
             },
             {
                 id: 41,
@@ -811,7 +887,8 @@
                 probability: "35-45%",
                 recommendation: 3,
                 category: "企业模拟",
-                description: "通过企业经营模拟培养商业思维。"
+                description: "通过企业经营模拟培养商业思维。",
+                officialWebsite: "http://www.bizsim.org.cn/"
             },
             {
                 id: 42,
@@ -823,7 +900,8 @@
                 probability: "30-40%",
                 recommendation: 3,
                 category: "经营管理",
-                description: "通过沙盘模拟培养管理能力。"
+                description: "通过沙盘模拟培养管理能力。",
+                officialWebsite: "http://www.sandtable-contest.cn/"
             },
             {
                 id: 43,
@@ -835,7 +913,8 @@
                 probability: "30-40%",
                 recommendation: 3,
                 category: "数学建模",
-                description: "数学建模在实际问题中的创新应用。"
+                description: "数学建模在实际问题中的创新应用。",
+                officialWebsite: "http://www.sxjmcx.com/"
             },
             {
                 id: 44,
@@ -847,7 +926,8 @@
                 probability: "25-35%",
                 recommendation: 3,
                 category: "人工智能",
-                description: "面向全球大学生的人工智能算法竞赛。"
+                description: "面向全球大学生的人工智能算法竞赛。",
+                officialWebsite: "http://www.ai-contest.org/"
             },
             {
                 id: 45,
@@ -859,7 +939,8 @@
                 probability: "25-35%",
                 recommendation: 2,
                 category: "智能农业",
-                description: "推动智能农业装备技术发展。"
+                description: "推动智能农业装备技术发展。",
+                officialWebsite: "http://www.smart-agri.org.cn/"
             },
             {
                 id: 46,
@@ -871,7 +952,8 @@
                 probability: "35-45%",
                 recommendation: 4,
                 category: "软件创新",
-                description: "促进大学生软件创新能力发展。"
+                description: "促进大学生软件的创新能力发展。",
+                officialWebsite: "http://www.software-innovation.cn/"
             },
             {
                 id: 47,
@@ -883,7 +965,8 @@
                 probability: "35-45%",
                 recommendation: 5,
                 category: "程序设计",
-                description: "中国计算机学会主办的程序设计竞赛。"
+                description: "中国计算机学会主办的程序设计竞赛。",
+                officialWebsite: "https://ccpc.io/"
             }
         ];
 
@@ -933,35 +1016,86 @@
         }
 
         // 显示模态框
-        function showModal(competition) {
-            const modal = document.getElementById('competitionModal');
-            const modalContent = document.getElementById('modalContent');
+         function showModal(competition) {
+             const modal = document.getElementById('competitionModal');
+             const modalContent = document.getElementById('modalContent');
+             
+             const stars = '⭐'.repeat(competition.recommendation);
+             
+             // 生成官方网址链接HTML
+             const officialWebsiteHTML = competition.officialWebsite ? 
+                 `<div style="grid-column: 1 / -1; margin-top: 10px;">
+                     <strong>官方网址：</strong>
+                     <a href="${competition.officialWebsite}" target="_blank" 
+                        style="color: #667eea; text-decoration: none; margin-left: 5px; 
+                               border: 1px solid #667eea; padding: 5px 10px; border-radius: 5px; 
+                               display: inline-block; transition: all 0.3s ease;">
+                        🌐 访问官网
+                     </a>
+                 </div>` : '';
+             
+             modalContent.innerHTML = `
+                 <h2>${competition.name}</h2>
+                 <p style="margin: 15px 0; color: #666;">${competition.description}</p>
+                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0;">
+                     <div><strong>报名时间：</strong>${competition.registrationTime}</div>
+                     <div><strong>竞赛时间：</strong>${competition.competitionTime}</div>
+                     <div><strong>参赛费用：</strong>${competition.fee}</div>
+                     <div><strong>参赛形式：</strong>${competition.format}</div>
+                     <div><strong>获奖概率：</strong>${competition.probability}</div>
+                     <div><strong>推荐等级：</strong>${stars}</div>
+                     ${officialWebsiteHTML}
+                 </div>
+                 <div style="background: #f5f5f5; padding: 15px; border-radius: 5px; margin-top: 20px;">
+                     <h4>参赛建议：</h4>
+                     <ul style="margin: 10px 0; padding-left: 20px;">
+                         <li>提前3-6个月开始准备</li>
+                         <li>组建技能互补的团队</li>
+                         <li>研究历年竞赛题目和获奖作品</li>
+                         <li>关注官方网站获取最新信息</li>
+                     </ul>
+                 </div>
+             `;
+             
+             // 为官方网址链接添加悬停效果
+             const websiteLink = modalContent.querySelector('a[href]');
+             if (websiteLink) {
+                 websiteLink.addEventListener('mouseenter', function() {
+                     this.style.backgroundColor = '#667eea';
+                     this.style.color = 'white';
+                 });
+                 websiteLink.addEventListener('mouseleave', function() {
+                     this.style.backgroundColor = 'transparent';
+                     this.style.color = '#667eea';
+                 });
+             }
+             
+             modal.style.display = 'block';
+         }
+
+        // 更新统计数据
+        function updateStats(competitionsToCount = competitions) {
+            const totalCount = competitionsToCount.length;
+            const freeCount = competitionsToCount.filter(comp => comp.fee === '免费').length;
+            const highRecommendCount = competitionsToCount.filter(comp => comp.recommendation >= 4).length;
             
-            const stars = '⭐'.repeat(competition.recommendation);
+            // 计算平均获奖概率
+            let totalProbability = 0;
+            let validProbabilityCount = 0;
+            competitionsToCount.forEach(comp => {
+                const probMatch = comp.probability.match(/(\d+)/);
+                if (probMatch) {
+                    totalProbability += parseInt(probMatch[1]);
+                    validProbabilityCount++;
+                }
+            });
+            const avgProbability = validProbabilityCount > 0 ? 
+                Math.round(totalProbability / validProbabilityCount) : 0;
             
-            modalContent.innerHTML = `
-                <h2>${competition.name}</h2>
-                <p style="margin: 15px 0; color: #666;">${competition.description}</p>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0;">
-                    <div><strong>报名时间：</strong>${competition.registrationTime}</div>
-                    <div><strong>竞赛时间：</strong>${competition.competitionTime}</div>
-                    <div><strong>参赛费用：</strong>${competition.fee}</div>
-                    <div><strong>参赛形式：</strong>${competition.format}</div>
-                    <div><strong>获奖概率：</strong>${competition.probability}</div>
-                    <div><strong>推荐等级：</strong>${stars}</div>
-                </div>
-                <div style="background: #f5f5f5; padding: 15px; border-radius: 5px; margin-top: 20px;">
-                    <h4>参赛建议：</h4>
-                    <ul style="margin: 10px 0; padding-left: 20px;">
-                        <li>提前3-6个月开始准备</li>
-                        <li>组建技能互补的团队</li>
-                        <li>研究历年竞赛题目和获奖作品</li>
-                        <li>关注官方网站获取最新信息</li>
-                    </ul>
-                </div>
-            `;
-            
-            modal.style.display = 'block';
+            document.getElementById('totalCompetitions').textContent = totalCount;
+            document.getElementById('freeCompetitions').textContent = freeCount;
+            document.getElementById('highRecommend').textContent = highRecommendCount;
+            document.getElementById('avgProbability').textContent = avgProbability + '%';
         }
 
         // 筛选功能
@@ -970,6 +1104,8 @@
             const feeFilter = document.getElementById('feeFilter').value;
             const recommendFilter = document.getElementById('recommendFilter').value;
             const teamFilter = document.getElementById('teamFilter').value;
+            const registrationTimeFilter = document.getElementById('registrationTimeFilter').value;
+            const competitionTimeFilter = document.getElementById('competitionTimeFilter').value;
             
             const filtered = competitions.filter(comp => {
                 const matchesSearch = comp.name.toLowerCase().includes(searchTerm);
@@ -981,11 +1117,17 @@
                 const matchesTeam = !teamFilter ||
                     (teamFilter === '个人' && comp.format.includes('个人')) ||
                     (teamFilter === '团队' && comp.format.includes('团队'));
+                const matchesRegistrationTime = !registrationTimeFilter || 
+                    comp.registrationTime.includes(registrationTimeFilter);
+                const matchesCompetitionTime = !competitionTimeFilter || 
+                    comp.competitionTime.includes(competitionTimeFilter);
                 
-                return matchesSearch && matchesFee && matchesRecommend && matchesTeam;
+                return matchesSearch && matchesFee && matchesRecommend && matchesTeam && 
+                       matchesRegistrationTime && matchesCompetitionTime;
             });
             
             renderCompetitions(filtered);
+            updateStats(filtered);
         }
 
         // 事件监听
@@ -993,6 +1135,8 @@
         document.getElementById('feeFilter').addEventListener('change', filterCompetitions);
         document.getElementById('recommendFilter').addEventListener('change', filterCompetitions);
         document.getElementById('teamFilter').addEventListener('change', filterCompetitions);
+        document.getElementById('registrationTimeFilter').addEventListener('change', filterCompetitions);
+        document.getElementById('competitionTimeFilter').addEventListener('change', filterCompetitions);
 
         // 关闭模态框
         document.querySelector('.close').onclick = function() {
@@ -1008,6 +1152,7 @@
 
         // 初始化
         renderCompetitions();
+        updateStats();
     </script>
 </body>
 </html>
